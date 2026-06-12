@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager Dashboard</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh;
+        }
+
+        .nav{
+            position:absolute;
+            top:20px;
+            right:20px;
+        }
+
+        .btn{
+            background:white;
+            color:#667eea;
+            border:none;
+            padding:10px 15px;
+            border-radius:10px;
+            cursor:pointer;
+            margin-left:10px;
+            transition:.3s;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            transform:scale(1.08);
+        }
+
+        .header{
+            color:white;
+            text-align:center;
+            padding:40px;
+        }
+
+        .header h1{
+            font-size:42px;
+        }
+
+        .header p{
+            margin-top:10px;
+            font-size:18px;
+        }
+
+        .container{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:20px;
+            padding:20px;
+        }
+
+        .card{
+            background:white;
+            width:300px;
+            padding:25px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100px;
+            height:100px;
+            object-fit:contain;
+        }
+
+        .number{
+            font-size:40px;
+            color:#667eea;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/"><button class="btn">🔐 Login</button></a>
+    <a href="/register"><button class="btn">📝 Register</button></a>
+</div>
+
+<div class="header">
+    <h1>📋 Task Manager Dashboard</h1>
+    <p>Welcome to your personal productivity dashboard 🚀</p>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>➕ Add Task</h2>
+
+        <form action="/add_task" method="POST">
+
+            <input type="text"
+                   name="title"
+                   placeholder="Task title"
+                   required>
+
+            <br><br>
+
+            <button class="btn" type="submit">
+                Add Task
+            </button>
+
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>📊 Statistics</h2>
+        <div class="number">12</div>
+        <p>Total Tasks</p>
+    </div>
+
+    <div class="card">
+        <h2>✅ Completed</h2>
+        <div class="number">8</div>
+        <p>Finished Tasks</p>
+    </div>
+
+    <div class="card">
+        <h2>⏳ Pending</h2>
+        <div class="number">4</div>
+        <p>Tasks Left</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+        <h2>Create Tasks</h2>
+        <p>Add and organize your work.</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828640.png">
+        <h2>Track Progress</h2>
+        <p>Monitor completed tasks.</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/9068/9068758.png">
+        <h2>Team Work</h2>
+        <p>Collaborate with your team.</p>
+    </div>
+    <div class="card">
+    <h2>📋 My Tasks</h2>
+
+    {% for task in tasks %}
+
+    <div style="margin:10px 0;padding:10px;background:#f4f4f4;border-radius:10px;">
+
+        {{ task[1] }}
+
+        <form action="/delete_task/{{ task[0] }}" method="POST">
+
+            <button class="btn" type="submit">
+                Delete
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+</div>
+
+</body>
+</html>
